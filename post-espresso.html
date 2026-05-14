@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I Didn't Buy the La Marzocco — Cheston Nguyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf7f2; --ink: #1a1612; --ink-soft: #3d3530;
+    --bark: #7a5c44; --bark-light: #c4a882;
+    --rust: #c45c3a; --mist: #e8e2d9; --sage: #7a9e7e;
+    --warm-white: #fff9f3;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream); color: var(--ink);
+    font-size: 17px; line-height: 1.8;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,247,242,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--mist);
+    padding: 0 2rem; height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.1rem;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-logo span { color: var(--rust); }
+  .nav-back {
+    font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--rust); }
+
+  .hero {
+    max-width: 760px; margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+  }
+  .post-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 1.25rem;
+  }
+  .post-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700; letter-spacing: -0.03em;
+    line-height: 1.1; color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .post-title em { font-style: italic; color: var(--rust); }
+  .post-deck {
+    font-size: 1.15rem; color: var(--ink-soft);
+    line-height: 1.7; max-width: 620px;
+    margin-bottom: 2rem;
+    font-family: 'Fraunces', serif; font-weight: 300; font-style: italic;
+  }
+  .post-meta {
+    font-size: 0.8rem; color: var(--bark-light);
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--mist);
+  }
+  .post-meta-dot { opacity: 0.4; }
+
+  .hero-visual {
+    max-width: 760px; margin: 0 auto 0;
+    padding: 0 2rem;
+  }
+  .hero-image-block {
+    background: linear-gradient(135deg, #3d3530 0%, #1a1612 100%);
+    border-radius: 20px;
+    height: 380px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.75rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-image-block::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 60%, rgba(196,92,58,0.15) 0%, transparent 60%);
+  }
+  .hero-emoji { font-size: 6rem; position: relative; z-index: 1; }
+  .image-caption {
+    font-size: 0.78rem; color: var(--bark-light);
+    text-align: center; font-style: italic;
+    margin-bottom: 3rem;
+  }
+
+  .post-body {
+    max-width: 680px; margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+  .post-body p {
+    color: var(--ink-soft); margin-bottom: 1.5rem;
+  }
+  .post-body p strong { color: var(--ink); }
+  .post-body h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem; font-weight: 700;
+    letter-spacing: -0.02em; color: var(--ink);
+    margin: 3rem 0 1rem; line-height: 1.25;
+  }
+  .post-body h2 em { font-style: italic; color: var(--bark); }
+  .post-body h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--ink); margin: 2.5rem 0 0.75rem;
+  }
+
+  .pull-quote {
+    margin: 2.5rem 0;
+    padding: 2rem 2.5rem;
+    border-left: 3px solid var(--rust);
+    background: var(--warm-white);
+    border-radius: 0 16px 16px 0;
+  }
+  .pull-quote p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem; font-style: italic;
+    color: var(--ink); line-height: 1.55;
+    margin: 0;
+  }
+
+  .verdict-box {
+    background: white;
+    border: 1.5px solid var(--mist);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2.5rem 0;
+  }
+  .verdict-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 1.25rem;
+  }
+  .verdict-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.25rem; margin-bottom: 1.5rem;
+  }
+  .verdict-item { }
+  .verdict-item-label {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--bark-light); margin-bottom: 0.3rem;
+  }
+  .verdict-item-val {
+    font-size: 0.9rem; color: var(--ink); font-weight: 500;
+  }
+  .stars { color: #d4a438; letter-spacing: 0.05em; }
+
+  .post-body ul {
+    margin: 0 0 1.5rem 0; list-style: none;
+  }
+  .post-body ul li {
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    position: relative; color: var(--ink-soft);
+    border-bottom: 1px solid var(--mist);
+    font-size: 0.95rem;
+  }
+  .post-body ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--rust); font-weight: 700;
+  }
+  .post-body ul li strong { color: var(--ink); }
+
+  .cta-block {
+    background: var(--ink); border-radius: 20px;
+    padding: 2.5rem; text-align: center; margin: 3rem 0;
+  }
+  .cta-block p {
+    color: var(--bark-light); font-size: 0.9rem; margin-bottom: 1.25rem;
+  }
+  .cta-btn {
+    display: inline-block; background: var(--rust); color: white;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .cta-btn:hover { background: white; color: var(--ink); }
+  .cta-title {
+    font-family: 'Fraunces', serif; font-size: 1.3rem;
+    font-weight: 700; color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .disclaimer {
+    font-size: 0.78rem; color: var(--bark-light);
+    font-style: italic; padding-top: 2rem;
+    border-top: 1px solid var(--mist);
+    margin-top: 3rem;
+  }
+
+  .post-faq {
+    border-top: 2px solid var(--mist);
+    margin-top: 3rem; padding-top: 2rem;
+  }
+  .post-faq > h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem; font-weight: 700;
+    letter-spacing: -0.02em; color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--mist);
+    padding: 1.1rem 0;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .faq-item p {
+    font-size: 0.9rem; color: var(--ink-soft);
+    line-height: 1.7; margin: 0;
+  }
+
+  footer {
+    background: var(--ink); color: var(--bark-light);
+    padding: 2.5rem; text-align: center;
+  }
+  footer .logo {
+    font-family: 'Fraunces', serif; font-size: 1.1rem;
+    font-weight: 700; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  footer .logo span { color: var(--rust); }
+  footer p { font-size: 0.8rem; }
+
+  @media (max-width: 600px) {
+    .verdict-grid { grid-template-columns: 1fr; }
+    .hero, .post-body, .hero-visual { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Cheston<span>.</span></a>
+  <a class="nav-back" href="index.html">← All Posts</a>
+</nav>
+
+<div class="hero">
+  <div class="post-tag">☕ Coffee · Home Setup</div>
+  <h1 class="post-title">I Didn't Buy the<br/><em>La Marzocco.</em></h1>
+  <p class="post-deck">On entry points, perfectionism, and why the machine you actually make coffee with is worth more than the one you're still saving for.</p>
+  <div class="post-meta">
+    <span>Cheston Nguyen</span>
+    <span class="post-meta-dot">·</span>
+    <span>May 2025</span>
+    <span class="post-meta-dot">·</span>
+    <span>8 min read</span>
+  </div>
+</div>
+
+<div class="hero-visual">
+  <div class="hero-image-block">
+    <span class="hero-emoji">☕</span>
+  </div>
+  <p class="image-caption">My actual setup. Not a La Marzocco. Not yet.</p>
+</div>
+
+<div class="post-body">
+
+  <p>I've wanted a home espresso setup for years. And for years, I've known exactly what the end goal looks like: a La Marzocco Linea Mini — stainless steel, or wrapped in something deep. Forest green, maybe. Navy. Wooden accents on the portafilter and drip tray. I've seen the Aimé Leon Dore version and I think about it more than I'd like to admit. I know the feeling I'm going for.</p>
+
+  <p>I also know what it actually costs when you're honest about it. The machine itself is around $5,500. Then the grinder — because you don't put a bad grinder on a La Marzocco. A Niche Zero or a decent Mahlkönig, another $700–$900. Accessories, tamper, distribution tool, a decent knock box, water filtration. By the time you're done, you're looking at something closer to $8,000–$10,000 if you're doing it the way it deserves to be done.</p>
+
+  <p>So I waited. Not dramatically — I wasn't saving pennies toward it or anything. I just kept it in the category of "eventually," the same folder in my head where I've kept a lot of things. The hot sauce brand I started and let die. The content I kept meaning to make. The creative projects I deferred because the conditions weren't quite right yet.</p>
+
+  <div class="pull-quote">
+    <p>"Eventually" is where good ideas go to become regrets. I know this about myself. I kept doing it anyway.</p>
+  </div>
+
+  <p>This site — or rather this next chapter in life — is me deciding to stop. And buying an entry-level espresso machine was part of that same decision, almost by accident, almost as a metaphor I didn't fully intend until I was already in it.</p>
+
+  <h2>The Setup I Actually Bought</h2>
+
+  <p>I used to be a barista. I know my way around an espresso machine — I'm not worried about a complicated workflow or a steep learning curve. What I was looking for wasn't simplicity. It was the right starting point: something genuinely capable, without the full investment I want to make when I'm ready to do it properly.</p>
+
+  <p>That led me to the <strong>Gemilai Owl</strong>, paired with a <strong>Timemore grinder</strong> (I was also looking hard at the Niche Zero). Separate machine and grinder, because I've always preferred that setup — more flexibility, better grind quality, and the ability to upgrade each independently. The Owl sits in an interesting spot: not a toy, not prosumer, but serious enough to pull real shots and learn on properly.</p>
+
+  <h3>What works about this pairing</h3>
+  <ul>
+    <li><strong>The grinder is actually the most important decision.</strong> Espresso is unforgiving about grind consistency in a way drip coffee isn't. Separating the grinder from the machine means you can have a real one — not a compromise built into a combo unit.</li>
+    <li><strong>The Owl doesn't fight you.</strong> It's well-engineered for the price point, has real pressure profiling capability, and the build quality doesn't feel like you're compromising every time you look at it.</li>
+    <li><strong>It photographs well.</strong> That matters to me. I'm going to be making content with this setup. I want it to look intentional on the counter, not like a placeholder.</li>
+    <li><strong>Room to grow into it.</strong> A former barista pulling shots on an entry-level machine learns different things than a beginner does. I'm interested in the refinement, not the fundamentals.</li>
+  </ul>
+
+  <h3>What I'm clear-eyed about</h3>
+  <ul>
+    <li><strong>It's not the end state.</strong> The La Marzocco is still the goal. This machine is a chapter, not a conclusion.</li>
+    <li><strong>The aesthetic isn't there yet.</strong> The Owl is good-looking for the price. It's not the deep-green-with-wood-accents-on-a-marble-slab setup I have in my head. That's fine. That's the point.</li>
+    <li><strong>I'll want more eventually.</strong> Pressure profiling, flow control, better thermal stability — these things matter at a certain level. I know I'll feel them before long. That's what upgrades are for.</li>
+  </ul>
+
+  <div class="verdict-box">
+    <div class="verdict-label">Quick Verdict</div>
+    <div class="verdict-grid">
+      <div class="verdict-item">
+        <div class="verdict-item-label">Machine</div>
+        <div class="verdict-item-val">Gemilai Owl</div>
+      </div>
+      <div class="verdict-item">
+        <div class="verdict-item-label">Grinder</div>
+        <div class="verdict-item-val">Timemore (or Niche Zero)</div>
+      </div>
+      <div class="verdict-item">
+        <div class="verdict-item-label">Rating</div>
+        <div class="verdict-item-val"><span class="stars">★★★★</span>☆</div>
+      </div>
+      <div class="verdict-item">
+        <div class="verdict-item-label">Best for</div>
+        <div class="verdict-item-val">Anyone who knows what they're doing and wants a serious starting point without the $10k commitment</div>
+      </div>
+    </div>
+    <p style="font-size:0.88rem;color:var(--ink-soft);margin:0">The La Marzocco is still the goal. This is the machine that gets me making shots while I earn my way toward it.</p>
+  </div>
+
+  <h2>The part that's actually about more than coffee</h2>
+
+  <p>Here's what I've been sitting with: I used to think I was being patient. Waiting until I could do something the right way, at the right level, with the right equipment. What I was actually doing was using the ideal version of a thing as a reason not to start.</p>
+
+  <p>There's a real distinction between quality and the pursuit of quality. One of them requires you to actually begin.</p>
+
+  <div class="pull-quote">
+    <p>A $500 machine you actually use beats a $5,500 machine you're still saving for. Except it's more complicated than that — because the $5,500 machine is also genuinely better, and celebrating the moment you can buy it means something real. The goal isn't to settle. The goal is to start.</p>
+  </div>
+
+  <p>I think about this with the hot sauce I made last year — real recipe, real brand identity, real feedback from people at a potluck who scraped the bowl. And then I let it sit because the path from "this is good" to "this is shelf-stable and legally sellable" felt too long. Maybe the sauce wasn't ready. Maybe I wasn't. Either way, I didn't start. And now that version of the idea is gone.</p>
+
+  <p>This site is me deciding that starting imperfect is better than not starting. The espresso machine is the same decision in a different form. Not a consolation prize — a beginning. And there's a difference.</p>
+
+  <p>Start where you are. Build toward the dream. When you get there, it'll mean something.</p>
+
+  <div class="cta-block">
+    <div class="cta-title">The Gemilai Owl</div>
+    <p>If you know espresso and want a serious starting point — not a beginner machine, but not a $10k commitment either — the Owl is worth a hard look.</p>
+    <a class="cta-btn" href="#affiliate-link" target="_blank" rel="noopener noreferrer">Shop the Gemilai Owl →</a>
+  </div>
+
+  <div class="disclaimer">
+    This post contains affiliate links. If you buy through them, I earn a small commission at no cost to you. These are my honest thoughts — same as I'd tell a friend over coffee.
+  </div>
+
+  <section class="post-faq">
+    <h2>Questions people actually ask</h2>
+
+    <div class="faq-item">
+      <h3>Is the Gemilai Owl actually worth it, or should I just save for something better?</h3>
+      <p>Depends what "better" means to you. If the La Marzocco is the dream, the Owl is a legitimate step on the way — not a detour. You'll pull real shots, learn real things, and have something to show for it while you build toward the bigger purchase. If you're expecting it to feel like a $5k machine, you'll be disappointed. It doesn't. It feels like exactly what it is: a serious entry point.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Why separate machine and grinder instead of an all-in-one?</h3>
+      <p>Because the grinder is actually the most important part of espresso, and all-in-one units compromise it. When you separate them, you can have a genuinely good grinder — a Timemore, a Niche Zero, whatever fits your budget — and upgrade each piece independently. An all-in-one is fine for someone who wants simplicity. If you care about the craft, separate is the move.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What grinder would you actually recommend with the Owl?</h3>
+      <p>The Timemore S3 or S2 is the honest answer for most people — excellent grind quality, reasonable price, and it won't look out of place on a well-considered counter. If you want to spend more and not think about it again for years, the Niche Zero is the one. I was deciding between those two myself.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do you need barista experience to use a setup like this?</h3>
+      <p>No, but it helps to have patience. Dialing in espresso on a proper machine-and-grinder setup takes longer than a beginner expects. The variables multiply. If you're brand new to espresso, give yourself a month of daily shots before you judge the equipment — a lot of what feels like a machine problem is actually a technique problem.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What's the real total cost once you add everything up?</h3>
+      <p>More than the machine price suggests. Budget for the grinder, a decent tamper, a distribution tool, a knock box, filtered water (hard water wrecks equipment), and whatever accessories you actually want. A "budget" espresso setup with real components starts closer to $800–$1,200 once you're honest about it. That's not a reason not to do it — it's just worth knowing going in.</p>
+    </div>
+
+  </section>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Gemilai Owl actually worth it, or should I just save for something better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depends what 'better' means to you. If the La Marzocco is the dream, the Owl is a legitimate step on the way — not a detour. You'll pull real shots, learn real things, and have something to show for it while you build toward the bigger purchase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why separate machine and grinder instead of an all-in-one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the grinder is actually the most important part of espresso, and all-in-one units compromise it. When you separate them, you can have a genuinely good grinder and upgrade each piece independently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What grinder would you actually recommend with the Owl?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Timemore S3 or S2 is the honest answer for most people — excellent grind quality, reasonable price. If you want to spend more and not think about it again for years, the Niche Zero is the one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need barista experience to use a setup like this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, but it helps to have patience. Dialing in espresso on a proper machine-and-grinder setup takes longer than a beginner expects. Give yourself a month of daily shots before you judge the equipment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the real total cost once you add everything up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "More than the machine price suggests. Budget for the grinder, a decent tamper, a distribution tool, a knock box, filtered water, and accessories. A serious entry setup starts closer to $800–$1,200 once you're honest about it."
+      }
+    }
+  ]
+}
+</script>
+
+<footer>
+  <div class="logo">Cheston<span>.</span></div>
+  <p>chestonnguyen.com · Honest picks for a well-lived life</p>
+</footer>
+
+</body>
+</html>

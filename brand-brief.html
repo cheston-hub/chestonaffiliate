@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cheston Nguyen — Brand Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf7f2; --ink: #1a1612; --ink-soft: #3d3530;
+    --bark: #7a5c44; --bark-light: #c4a882;
+    --rust: #c45c3a; --mist: #e8e2d9; --sage: #7a9e7e;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream); color: var(--ink);
+    font-size: 16px; line-height: 1.75;
+  }
+
+  .cover {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8vw;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 2rem;
+  }
+  .cover h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700; letter-spacing: -0.04em;
+    color: var(--cream); line-height: 1.0;
+    margin-bottom: 2rem;
+  }
+  .cover h1 em { font-style: italic; color: var(--rust); }
+  .cover-sub {
+    font-size: 1.1rem; color: var(--bark-light);
+    max-width: 500px; line-height: 1.7;
+    margin-bottom: 4rem;
+  }
+  .cover-meta {
+    font-size: 0.8rem; color: rgba(196,168,130,0.5);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  .doc { max-width: 800px; margin: 0 auto; padding: 6rem 4vw; }
+
+  .section { margin-bottom: 5rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--mist);
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 700;
+    letter-spacing: -0.03em; color: var(--ink);
+    line-height: 1.2; margin-bottom: 1.25rem;
+  }
+  h2 em { font-style: italic; color: var(--bark); }
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--ink); margin: 2rem 0 0.6rem;
+  }
+  p { color: var(--ink-soft); margin-bottom: 1.1rem; }
+  p strong { color: var(--ink); }
+
+  .big-quote {
+    border-left: 4px solid var(--rust);
+    padding: 1.5rem 2rem;
+    margin: 2.5rem 0;
+    background: white;
+    border-radius: 0 16px 16px 0;
+  }
+  .big-quote p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem; font-style: italic;
+    color: var(--ink); line-height: 1.5;
+    margin: 0;
+  }
+
+  .trait-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin: 1.5rem 0;
+  }
+  .trait {
+    background: white; border-radius: 14px;
+    padding: 1.25rem; border: 1.5px solid var(--mist);
+  }
+  .trait-word {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .trait-desc { font-size: 0.82rem; color: var(--bark-light); line-height: 1.5; }
+
+  .do-dont {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin: 1.5rem 0;
+  }
+  .do-box, .dont-box {
+    border-radius: 14px; padding: 1.5rem;
+  }
+  .do-box { background: #f0f7f1; }
+  .dont-box { background: #fdf0ec; }
+  .box-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .do-box .box-label { color: var(--sage); }
+  .dont-box .box-label { color: var(--rust); }
+  .do-box ul, .dont-box ul { list-style: none; }
+  .do-box li, .dont-box li {
+    font-size: 0.875rem; color: var(--ink-soft);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    display: flex; gap: 0.5rem;
+  }
+  .do-box li::before { content: '✓'; color: var(--sage); font-weight: 700; }
+  .dont-box li::before { content: '✕'; color: var(--rust); font-weight: 700; }
+
+  .niche-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  .niche-table th {
+    text-align: left; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--bark-light); padding: 0.6rem 1rem;
+    border-bottom: 1.5px solid var(--mist);
+  }
+  .niche-table td {
+    padding: 0.9rem 1rem; font-size: 0.875rem;
+    color: var(--ink-soft); border-bottom: 1px solid var(--mist);
+    vertical-align: top;
+  }
+  .niche-table tr:last-child td { border-bottom: none; }
+  .niche-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  .pitch-box {
+    background: var(--ink); border-radius: 20px;
+    padding: 2.5rem; color: var(--bark-light);
+    font-size: 0.9rem; line-height: 1.9;
+    font-family: 'DM Sans', sans-serif;
+    white-space: pre-wrap;
+  }
+  .pitch-box .pitch-subject {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 1rem;
+  }
+
+  .three-words {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0;
+  }
+  .word-pill {
+    background: var(--ink); color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 600; font-style: italic;
+    padding: 0.6rem 1.5rem; border-radius: 100px;
+  }
+
+  .north-star {
+    background: linear-gradient(135deg, #fff5f0, #faf7f2);
+    border: 1.5px solid var(--mist);
+    border-radius: 20px; padding: 2.5rem;
+    text-align: center; margin: 2rem 0;
+  }
+  .north-star p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-style: italic;
+    color: var(--ink); line-height: 1.5; margin: 0;
+  }
+  .north-star .ns-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 1rem;
+    font-style: normal;
+  }
+
+  @media print {
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+  @media (max-width: 600px) {
+    .trait-grid { grid-template-columns: 1fr 1fr; }
+    .do-dont { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">Brand Identity Document · 2025</div>
+  <h1>Cheston Nguyen<em>.</em><br/>Brand Brief</h1>
+  <p class="cover-sub">A complete guide to the voice, tone, vision, and positioning of chestonnguyen.com — for use by any writer, agent, or collaborator building on this brand.</p>
+  <div class="cover-meta">Confidential · Internal Use</div>
+</div>
+
+<div class="doc">
+
+  <!-- WHO -->
+  <div class="section">
+    <div class="section-label">01 — Identity</div>
+    <h2>Who <em>this person</em> actually is</h2>
+    <p>A creative professional — brand, design, photography, content — who has spent a career making things for others and is now building something entirely his own. The driving principle: life first, work second. Everything on this site exists because it genuinely belongs in his life.</p>
+
+    <div class="big-quote">
+      <p>"I want my life to be something I control — and the things I work on to be aligned with my own values, skills, and interests."</p>
+    </div>
+
+    <p>He lives across a specific set of worlds that intersect in a rare way: <strong>specialty coffee, camping and the outdoors, modern streetwear and fashion, music (festivals, DJing, shows), food and cooking, golf, basketball, AI and productivity, and travel.</strong> These aren't niches he picked for SEO. They're genuinely how he spends his time and money.</p>
+
+    <p>He is not a gear-obsessive or category expert. He is a <strong>tastemaker</strong> — someone whose opinion carries weight because it comes from genuine experience and a finely tuned aesthetic sensibility, not from memorizing spec sheets.</p>
+
+    <h3>Core Identity</h3>
+    <div class="trait-grid">
+      <div class="trait"><div class="trait-word">Curious</div><div class="trait-desc">Always learning, trying, tasting. Never pretending to know more than he does.</div></div>
+      <div class="trait"><div class="trait-word">Discerning</div><div class="trait-desc">Knows the difference between quality and hype. Won't recommend what doesn't earn it.</div></div>
+      <div class="trait"><div class="trait-word">Present</div><div class="trait-desc">Values experience over documentation. In the moment, not performing it.</div></div>
+      <div class="trait"><div class="trait-word">Creative</div><div class="trait-desc">Sees design, craft, and aesthetics in everything. Can't turn it off.</div></div>
+      <div class="trait"><div class="trait-word">Intentional</div><div class="trait-desc">Deliberate about what he buys, endorses, and puts his name on.</div></div>
+      <div class="trait"><div class="trait-word">Joyful</div><div class="trait-desc">Fundamentally an enjoyer of life. That energy comes through in everything.</div></div>
+    </div>
+  </div>
+
+  <!-- BRAND -->
+  <div class="section">
+    <div class="section-label">02 — Brand Positioning</div>
+    <h2>What the <em>brand stands for</em></h2>
+
+    <div class="north-star">
+      <div class="ns-label">The North Star</div>
+      <p>"The trusted friend with great taste who already did the research for you."</p>
+    </div>
+
+    <p>The site exists in a rare third space between two common failure modes in affiliate content: <strong>robotic sales copy</strong> (optimized for conversion, trusted by no one) and <strong>performative authenticity</strong> (optimized for the algorithm, trusted by everyone briefly and no one eventually).</p>
+    <p>This brand is neither. It is genuinely personal, genuinely useful, and completely free of algorithm-chasing energy.</p>
+
+    <h3>Brand in 3 Words</h3>
+    <div class="three-words">
+      <div class="word-pill">Discerning</div>
+      <div class="word-pill">Genuine</div>
+      <div class="word-pill">Lived-in</div>
+    </div>
+
+    <h3>The Vibe</h3>
+    <p>Brazilian modernism meets modern streetwear boutique. Clean, warm, intentional. Mid-century furniture, natural wood accents, a curated playlist you can't quite name but immediately like. Nothing is there by accident. The content speaks for itself. You feel welcomed, not sold to. A tastemaker's eye — trusted, unhurried, confident without trying.</p>
+  </div>
+
+  <!-- VOICE -->
+  <div class="section">
+    <div class="section-label">03 — Voice & Tone</div>
+    <h2>How this brand <em>speaks</em></h2>
+
+    <p>Write in first person, naturally. Get to the point fast — no 200-word intros that say nothing. Let personality show in small moments: a dry aside, a genuine reaction, a specific detail only someone who actually used the thing would know.</p>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="box-label">Always Do</div>
+        <ul>
+          <li>Write like texting a smart friend, cleaned up slightly</li>
+          <li>Include a real honest downside. Every single time.</li>
+          <li>Use specific detail over vague praise</li>
+          <li>Reference personal context: "I've taken this on four trips"</li>
+          <li>End with one clear, low-pressure CTA</li>
+          <li>Let a 3.5-star review stand when it's earned</li>
+          <li>Respect the reader's time — every sentence earns its place</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <div class="box-label">Never Do</div>
+        <ul>
+          <li>Use hype language: "game-changing," "revolutionary"</li>
+          <li>Open with a rhetorical question</li>
+          <li>Write fake enthusiasm for anything</li>
+          <li>Sound like a press release or sponsored caption</li>
+          <li>Name-drop to seem cool</li>
+          <li>Pad word count</li>
+          <li>Chase the algorithm at the cost of the voice</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Tone by Niche</h3>
+    <table class="niche-table">
+      <tr><th>Niche</th><th>Tone Adjustment</th></tr>
+      <tr><td>☕ Coffee</td><td>Knowledgeable but never snobby. Specialty-fluent, accessible to anyone.</td></tr>
+      <tr><td>🏕️ Camping</td><td>Unhurried, experiential. Focus on the feeling of being out there — not gear specs.</td></tr>
+      <tr><td>👕 Fashion</td><td>Taste-driven, not trend-driven. Quality and fit over hype. Brand alignment matters here.</td></tr>
+      <tr><td>🤖 AI/Tech</td><td>Practical and skeptical. "Does it actually save time?" Skip the feature list.</td></tr>
+      <tr><td>🍳 Food</td><td>Sensory and specific. The smell, the texture, the moment. Craft-appreciation without ego.</td></tr>
+      <tr><td>💪 Fitness</td><td>Personal, not prescriptive. "What worked for me" — not "what you should do."</td></tr>
+      <tr><td>✈️ Travel</td><td>Experiential. Less logistics, more feeling of place.</td></tr>
+      <tr><td>🏠 Home</td><td>Considered. Every object earns its place in a well-designed space.</td></tr>
+    </table>
+  </div>
+
+  <!-- AUDIENCE -->
+  <div class="section">
+    <div class="section-label">04 — Audience</div>
+    <h2>Who <em>reads</em> this</h2>
+    <p>People who trust personal voice over algorithmic content. They research before they buy — not obsessively, but thoughtfully. They care about brand alignment: if a brand's own Instagram is misaligned with their values, they notice. They want to feel like the person recommending something <em>actually uses it</em>.</p>
+    <div class="three-words">
+      <div class="word-pill">Curious</div>
+      <div class="word-pill">Quality-conscious</div>
+      <div class="word-pill">Trust-driven</div>
+    </div>
+    <p style="margin-top:1.25rem">They're not looking for the cheapest option or the most hyped one. They're looking for the <em>right</em> one, recommended by someone whose taste they've already decided to trust.</p>
+  </div>
+
+  <!-- OUTREACH -->
+  <div class="section">
+    <div class="section-label">05 — Brand Partnerships</div>
+    <h2>Ideal partners &amp; <em>how we pitch</em></h2>
+
+    <p><strong>Ideal brand profile:</strong> Quality-first, mid-to-premium ($30–$500), strong visual identity and content pillars, categories that naturally intersect with lived experience: specialty coffee, outdoor/camping gear, modern fashion, AI/productivity tools, quality home goods, fitness, travel.</p>
+
+    <p><strong>The non-negotiable:</strong> Every brand we approach must be one we'd actually buy from. The reader trust that makes this site valuable is not worth trading for any deal.</p>
+
+    <h3>Pitch Template</h3>
+    <div class="pitch-box"><div class="pitch-subject">Subject: Partnership inquiry — [Brand Name] × Cheston Nguyen</div>Hi [Name],
+
+[One specific observation about the brand — a product, a campaign, a value that genuinely resonates. Never generic.]
+
+I run chestonnguyen.com, a personal editorial site covering [relevant niches]. My readers are quality-conscious and lifestyle-driven — the kind of people who research brand values before they buy. I write honest, experience-based content that moves purchasing decisions because it's trusted, not because it's loud.
+
+I'd love to feature [Brand Name] in an upcoming [review / guide / roundup] and explore what a longer-term partnership could look like.
+
+Open to a quick conversation?
+
+Cheston Nguyen
+chestonnguyen.com</div>
+
+    <h3>Outreach Rules</h3>
+    <p>Always reference something <em>specific</em> about the brand. Lead with what you can do for them. One ask per email. Follow up once, 5–7 days later, then move on. Never mention traffic numbers unless they're impressive — lead with content quality and audience trust.</p>
+  </div>
+
+  <!-- NORTH STAR -->
+  <div class="section">
+    <div class="section-label">06 — The Line</div>
+    <h2>The one thing every piece of content <em>must do</em></h2>
+    <div class="north-star">
+      <p>"Make the reader feel like they just got advice from someone who actually knows — and actually cares."</p>
+    </div>
+    <p style="text-align:center;color:var(--bark-light);font-size:0.875rem;margin-top:1.5rem">The line between good and bad affiliate content:<br/><strong style="color:var(--ink)">"I use this"</strong> vs <strong style="color:var(--rust)">"everyone's saying you need this."</strong></p>
+  </div>
+
+</div>
+</body>
+</html>

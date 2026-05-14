@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cheston Nguyen — Honest Picks for Real Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #fff9f3;
+    --ink: #1a1612;
+    --ink-soft: #3d3530;
+    --bark: #7a5c44;
+    --bark-light: #c4a882;
+    --sage: #7a9e7e;
+    --rust: #c45c3a;
+    --rust-light: #e8a088;
+    --gold: #d4a438;
+    --mist: #e8e2d9;
+    --shadow: rgba(26,22,18,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--mist);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--rust); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.8rem !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--rust) !important; color: var(--cream) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 6rem 5vw 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .hero-text { }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 24px; height: 2px;
+    background: var(--rust);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .hero-sub {
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    max-width: 460px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rust); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--rust); }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-visual {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  .hero-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 24px var(--shadow);
+    transition: transform 0.3s;
+  }
+  .hero-card:hover { transform: translateY(-4px); }
+  .hero-card:nth-child(1) { grid-column: 1 / 3; }
+  .hero-card-tag {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+  .hero-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .hero-card-meta {
+    font-size: 0.8rem; color: var(--bark-light);
+    margin-top: 0.75rem;
+  }
+  .hero-card-stars { color: var(--gold); font-size: 0.85rem; }
+  .hero-card.accent { background: var(--ink); }
+  .hero-card.accent .hero-card-title { color: var(--cream); }
+  .hero-card.accent .hero-card-tag { color: var(--rust-light); }
+  .hero-card.accent .hero-card-meta { color: var(--bark-light); }
+
+  /* NICHES */
+  .niches-strip {
+    background: var(--ink);
+    padding: 1.25rem 0;
+    overflow: hidden;
+  }
+  .niches-inner {
+    display: flex; gap: 2.5rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .niche-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--bark-light);
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .niche-pill .dot { color: var(--rust); font-size: 1rem; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION SHARED */
+  section { padding: 5rem 5vw; max-width: 1300px; margin: 0 auto; }
+  .section-header { margin-bottom: 3rem; }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; letter-spacing: -0.03em;
+    color: var(--ink); line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--bark); }
+
+  /* FEATURED POSTS */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .post-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .post-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(26,22,18,0.14);
+  }
+  .post-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .post-thumb-emoji { font-size: 3.5rem; }
+  .bg-sage { background: linear-gradient(135deg, #c8deca 0%, #a8c5ab 100%); }
+  .bg-rust { background: linear-gradient(135deg, #f0c5b5 0%, #e8a088 100%); }
+  .bg-bark { background: linear-gradient(135deg, #ddd0c0 0%, #c4a882 100%); }
+  .bg-gold { background: linear-gradient(135deg, #f0e0b0 0%, #d4a438 100%); }
+  .bg-ink  { background: linear-gradient(135deg, #3d3530 0%, #1a1612 100%); }
+  .post-body { padding: 1.5rem; }
+  .post-tag {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: inline-block;
+  }
+  .tag-tech { color: var(--sage); }
+  .tag-health { color: var(--rust); }
+  .tag-home { color: var(--bark); }
+  .tag-ai { color: var(--gold); }
+  .tag-fitness { color: #6b8fb5; }
+  .tag-travel { color: #8b6bb5; }
+  .tag-camping { color: #5c8a5c; }
+  .tag-coffee { color: #8b5c3a; }
+  .tag-fashion { color: #c45c8a; }
+  .post-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 600;
+    line-height: 1.3; color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .post-card.featured .post-title { font-size: 1.5rem; }
+  .post-excerpt {
+    font-size: 0.875rem; color: var(--ink-soft);
+    line-height: 1.6; margin-bottom: 1rem;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .post-meta {
+    font-size: 0.75rem; color: var(--bark-light);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .post-meta-dot { opacity: 0.4; }
+  .read-more {
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--rust); display: inline-flex; align-items: center; gap: 0.3rem;
+    margin-top: 0.75rem;
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin: 0 5vw 5rem;
+    max-width: 1300px;
+    margin-left: auto; margin-right: auto;
+  }
+  .about-strip h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--cream); line-height: 1.2;
+    letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+  .about-strip h2 em { font-style: italic; color: var(--rust-light); }
+  .about-strip p {
+    color: var(--bark-light); font-size: 1rem;
+    line-height: 1.8; margin-bottom: 1.5rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .stat {
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--cream);
+  }
+  .stat-label {
+    font-size: 0.8rem; color: var(--bark-light);
+    margin-top: 0.25rem;
+  }
+
+  /* ALL POSTS */
+  .all-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* CATEGORIES */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .category-btn {
+    background: white;
+    border: 2px solid var(--mist);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+  .category-btn:hover, .category-btn.active {
+    border-color: var(--rust);
+    color: var(--rust);
+    background: #fff5f2;
+  }
+  .category-btn .cat-emoji { display: block; font-size: 1.4rem; margin-bottom: 0.3rem; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: linear-gradient(135deg, #fff5f0 0%, #faf7f2 100%);
+    border: 1px solid var(--mist);
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    margin: 0 5vw 5rem;
+    max-width: 700px;
+    margin-left: auto; margin-right: auto;
+  }
+  .newsletter h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 0.75rem;
+  }
+  .newsletter p { color: var(--ink-soft); margin-bottom: 2rem; }
+  .email-form {
+    display: flex; gap: 0.75rem;
+    max-width: 440px; margin: 0 auto;
+  }
+  .email-form input {
+    flex: 1;
+    padding: 0.9rem 1.25rem;
+    border: 1.5px solid var(--mist);
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-form input:focus { border-color: var(--rust); }
+  .email-form button {
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 0.9rem 1.75rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .email-form button:hover { background: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--bark-light);
+    padding: 3rem 5vw;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 1rem;
+  }
+  footer .footer-logo span { color: var(--rust); }
+  footer p { font-size: 0.85rem; line-height: 1.7; max-width: 500px; margin: 0 auto 1.5rem; }
+  footer nav { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  footer nav a { color: var(--bark-light); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  footer nav a:hover { color: var(--cream); }
+  footer .disclaimer {
+    font-size: 0.75rem; color: rgba(196,168,130,0.5);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem; margin-top: 1rem;
+  }
+
+  /* MODAL / BLOG POST */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,22,18,0.6);
+    backdrop-filter: blur(4px);
+    overflow-y: auto;
+    padding: 2rem 1rem;
+  }
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal {
+    background: var(--warm-white);
+    border-radius: 24px;
+    max-width: 760px; width: 100%;
+    padding: 3rem;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 36px; height: 36px;
+    background: var(--mist); border: none; border-radius: 50%;
+    cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--rust); color: white; }
+  .modal-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 700;
+    line-height: 1.2; letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .modal-meta { font-size: 0.85rem; color: var(--bark-light); margin-bottom: 2rem; }
+  .modal-body { font-size: 1rem; line-height: 1.9; color: var(--ink-soft); }
+  .modal-body h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem; color: var(--ink);
+    margin: 2rem 0 0.75rem; letter-spacing: -0.01em;
+  }
+  .modal-body p { margin-bottom: 1.25rem; }
+  .modal-body ul { margin: 0 0 1.25rem 1.5rem; }
+  .modal-body ul li { margin-bottom: 0.4rem; }
+  .modal-body .rating-box {
+    background: #fff5f0;
+    border-left: 4px solid var(--rust);
+    border-radius: 0 12px 12px 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .modal-body .rating-box strong { color: var(--ink); }
+  .modal-cta {
+    display: inline-block;
+    background: var(--rust);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none;
+    margin-top: 1.5rem;
+    transition: background 0.2s;
+  }
+  .modal-cta:hover { background: var(--ink); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; min-height: auto; padding-top: 3rem; }
+    .hero-visual { display: none; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .all-posts-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-strip { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .all-posts-grid { grid-template-columns: 1fr; }
+    .email-form { flex-direction: column; }
+    .newsletter, .about-strip { margin: 0 1rem 3rem; }
+    section { padding: 3rem 1.25rem; }
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Cheston Nguyen<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#picks">Top Picks</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#newsletter" class="nav-cta">Get Updates</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text fade-up">
+    <div class="hero-eyebrow">Cheston Nguyen · chestonnguyen.com</div>
+    <h1>Buy less.<br/>Choose <em>better.</em><br/>Live more.</h1>
+    <p class="hero-sub">Most people spend money accumulating things. I'd rather help you spend it on the few that actually change how you experience your days. Honest reviews. Real life. No algorithm, no agenda.</p>
+    <div class="hero-actions">
+      <a href="#picks" class="btn-primary">See My Top Picks</a>
+      <a href="#about" class="btn-ghost">My story</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-up" style="transition-delay:0.15s">
+    <div class="hero-card">
+      <div class="hero-card-tag">⭐ Featured Review</div>
+      <div class="hero-card-title">The AI tool that genuinely changed how I work every single day</div>
+      <div class="hero-card-meta">AI Tools · 8 min read</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-tag">🏕️ Camping</div>
+      <div class="hero-card-title">Best camp coffee setup under $60</div>
+      <div class="hero-card-meta hero-card-stars">★★★★★</div>
+    </div>
+    <div class="hero-card accent">
+      <div class="hero-card-tag">🔥 Popular</div>
+      <div class="hero-card-title" style="color:var(--cream)">5 fitness apps worth paying for</div>
+      <div class="hero-card-meta">Fitness · 6 min</div>
+    </div>
+  </div>
+</div>
+
+<!-- NICHE MARQUEE -->
+<div class="niches-strip">
+  <div class="niches-inner" id="marquee">
+    <span class="niche-pill"><span class="dot">◆</span> Tech & Software</span>
+    <span class="niche-pill"><span class="dot">◆</span> AI & Productivity</span>
+    <span class="niche-pill"><span class="dot">◆</span> Health & Wellness</span>
+    <span class="niche-pill"><span class="dot">◆</span> Fitness & Sports</span>
+    <span class="niche-pill"><span class="dot">◆</span> Home & Lifestyle</span>
+    <span class="niche-pill"><span class="dot">◆</span> Travel & Outdoors</span>
+    <span class="niche-pill"><span class="dot">◆</span> Camping Gear</span>
+    <span class="niche-pill"><span class="dot">◆</span> Coffee</span>
+    <span class="niche-pill"><span class="dot">◆</span> Fashion</span>
+    <!-- duplicate for seamless loop -->
+    <span class="niche-pill"><span class="dot">◆</span> Tech & Software</span>
+    <span class="niche-pill"><span class="dot">◆</span> AI & Productivity</span>
+    <span class="niche-pill"><span class="dot">◆</span> Health & Wellness</span>
+    <span class="niche-pill"><span class="dot">◆</span> Fitness & Sports</span>
+    <span class="niche-pill"><span class="dot">◆</span> Home & Lifestyle</span>
+    <span class="niche-pill"><span class="dot">◆</span> Travel & Outdoors</span>
+    <span class="niche-pill"><span class="dot">◆</span> Camping Gear</span>
+    <span class="niche-pill"><span class="dot">◆</span> Coffee</span>
+    <span class="niche-pill"><span class="dot">◆</span> Fashion</span>
+  </div>
+</div>
+
+<!-- FEATURED POSTS -->
+<section id="picks">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">Fresh from the blog</div>
+    <h2 class="section-title">My latest <em>honest picks</em></h2>
+  </div>
+  <div class="posts-grid fade-up" style="transition-delay:0.1s">
+
+    <a class="post-card featured" onclick="openPost('claude-ai')" href="javascript:void(0)">
+      <div class="post-thumb bg-ink">
+        <span class="post-thumb-emoji">🤖</span>
+      </div>
+      <div class="post-body">
+        <span class="post-tag tag-ai">AI Tools</span>
+        <div class="post-title">Claude AI Review: The First AI Assistant I Actually Use Every Day</div>
+        <p class="post-excerpt">I've tried every AI assistant out there. ChatGPT, Gemini, Copilot — you name it. But Claude is the one that actually stuck. Here's an honest breakdown of why, and who it's really for.</p>
+        <div class="post-meta"><span>May 2025</span><span class="post-meta-dot">·</span><span>9 min read</span></div>
+        <div class="read-more">Read more →</div>
+      </div>
+    </a>
+
+    <a class="post-card" onclick="openPost('camping-coffee')" href="javascript:void(0)">
+      <div class="post-thumb bg-bark">
+        <span class="post-thumb-emoji">☕</span>
+      </div>
+      <div class="post-body">
+        <span class="post-tag tag-camping">Camping · Coffee</span>
+        <div class="post-title">The Best Camp Coffee Setup I've Found Under $60</div>
+        <div class="post-meta"><span>April 2025</span><span class="post-meta-dot">·</span><span>6 min</span></div>
+        <div class="read-more">Read →</div>
+      </div>
+    </a>
+
+    <a class="post-card" onclick="openPost('fitness-apps')" href="javascript:void(0)">
+      <div class="post-thumb bg-sage">
+        <span class="post-thumb-emoji">💪</span>
+      </div>
+      <div class="post-body">
+        <span class="post-tag tag-fitness">Fitness</span>
+        <div class="post-title">5 Fitness Apps That Are Actually Worth Paying For</div>
+        <div class="post-meta"><span>April 2025</span><span class="post-meta-dot">·</span><span>7 min</span></div>
+        <div class="read-more">Read →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip fade-up" id="about">
+  <div>
+    <h2>I'm Cheston.<br/><em>Not a reviewer.</em> A person who actually lives this stuff.</h2>
+    <p>I've spent my career in the creative world — brand, design, photography, content. I've made beautiful things for other people's visions long enough to know what it feels like when your work genuinely aligns with who you are.</p>
+    <p>This site is what that alignment looks like. I write about the things I actually spend my time and money on — specialty coffee, camping, fashion, music, AI tools, travel, food, sports. Not because they're trending. Because they're my life.</p>
+    <p>The best purchases aren't transactions. They're decisions that change how you experience ordinary days. That's what I'm trying to help you make.</p>
+    <a href="#blog" class="btn-primary">Read the blog</a>
+  </div>
+  <div class="about-stats">
+    <div class="stat">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Products reviewed hands-on</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">9</div>
+      <div class="stat-label">Niches covered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Paid placements — ever</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">★ 4.8</div>
+      <div class="stat-label">Avg reader trust score</div>
+    </div>
+  </div>
+</div>
+
+<!-- ALL POSTS -->
+<section id="blog">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">Everything</div>
+    <h2 class="section-title">All <em>reviews & guides</em></h2>
+  </div>
+
+  <div class="categories-grid fade-up" id="cat-filters">
+    <button class="category-btn active" onclick="filterPosts('all', this)"><span class="cat-emoji">📋</span>All Posts</button>
+    <button class="category-btn" onclick="filterPosts('ai', this)"><span class="cat-emoji">🤖</span>AI Tools</button>
+    <button class="category-btn" onclick="filterPosts('tech', this)"><span class="cat-emoji">💻</span>Tech</button>
+    <button class="category-btn" onclick="filterPosts('health', this)"><span class="cat-emoji">🌿</span>Health</button>
+    <button class="category-btn" onclick="filterPosts('fitness', this)"><span class="cat-emoji">💪</span>Fitness</button>
+    <button class="category-btn" onclick="filterPosts('travel', this)"><span class="cat-emoji">✈️</span>Travel</button>
+    <button class="category-btn" onclick="filterPosts('camping', this)"><span class="cat-emoji">🏕️</span>Camping</button>
+    <button class="category-btn" onclick="filterPosts('coffee', this)"><span class="cat-emoji">☕</span>Coffee</button>
+    <button class="category-btn" onclick="filterPosts('fashion', this)"><span class="cat-emoji">👕</span>Fashion</button>
+    <button class="category-btn" onclick="filterPosts('home', this)"><span class="cat-emoji">🏠</span>Home</button>
+  </div>
+
+  <div class="all-posts-grid fade-up" id="posts-container">
+    <!-- posts injected by JS -->
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter fade-up" id="newsletter">
+  <div class="section-eyebrow" style="margin-bottom:0.75rem">Stay in the loop</div>
+  <h2>Get my picks before everyone else</h2>
+  <p>No spam. Just one email when I find something genuinely worth your attention — new reviews, exclusive deals, and the occasional hot take.</p>
+  <div class="email-form">
+    <input type="email" placeholder="your@email.com" />
+    <button onclick="this.textContent='✓ Done!'">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cheston Nguyen<span>.</span></div>
+  <p>Your honest friend on the internet. Covering tech, AI, fitness, travel, camping, coffee, fashion, and home — anything that makes life genuinely better.</p>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#picks">Top Picks</a>
+    <a href="#blog">Blog</a>
+    <a href="#about">About</a>
+    <a href="#newsletter">Newsletter</a>
+  </nav>
+  <div class="disclaimer">
+    This site contains affiliate links. If you buy something through my links, I may earn a small commission at no extra cost to you. I only recommend things I genuinely use or believe in. © 2025 Cheston Nguyen. All rights reserved.
+  </div>
+</footer>
+
+<!-- BLOG POST MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<script>
+// ===================== POST DATA =====================
+const posts = [
+  {
+    id: 'claude-ai',
+    category: 'ai',
+    tag: 'AI Tools', tagClass: 'tag-ai',
+    emoji: '🤖', bg: 'bg-ink',
+    title: 'Claude AI Review: The First AI Assistant I Actually Use Every Day',
+    date: 'May 2025', read: '9 min read',
+    excerpt: 'I've tried every AI assistant out there. ChatGPT, Gemini, Copilot. Claude is the one that actually stuck. Here's my honest take.',
+    body: `
+      <p>Let me be upfront: I was skeptical. Every month there's a new AI tool claiming to change your life, and most of them are just a slightly different wrapper around the same thing.</p>
+      <p>Claude is different. And I don't say that lightly.</p>
+      <h3>What actually makes it better</h3>
+      <p>The biggest thing for me is how it <em>talks</em>. Claude doesn't feel like a search engine trying to predict your next word. It actually seems to understand context — like, deep context. I've had conversations that span 30 messages and it remembers what I said at the start. That's rare.</p>
+      <p>It's also dramatically better at writing in my voice. I'll give it a rough draft or bullet points and it produces something that sounds like me, not like a press release.</p>
+      <div class="rating-box">
+        <strong>My rating: ★★★★★ (5/5)</strong><br/>
+        Best for: writers, researchers, entrepreneurs, anyone who drafts a lot of text.<br/>
+        Worth paying for: Yes — the Pro plan is a no-brainer if you use it daily.
+      </div>
+      <h3>The honest downsides</h3>
+      <ul>
+        <li>It doesn't browse the internet by default (you need to enable web search)</li>
+        <li>Free tier has message limits during peak hours</li>
+        <li>It won't help you with anything sketchy — which is a feature, not a bug, but worth knowing</li>
+      </ul>
+      <h3>Who should get it</h3>
+      <p>If you're writing emails, doing research, building content, coding, or just want a thinking partner — Claude is the best tool available right now. I use it every single morning.</p>
+      <a class="modal-cta" href="https://claude.ai" target="_blank" rel="noopener">Try Claude Free →</a>
+    `
+  },
+  {
+    id: 'camping-coffee',
+    category: 'camping',
+    tag: 'Camping · Coffee', tagClass: 'tag-camping',
+    emoji: '☕', bg: 'bg-bark',
+    title: 'The Best Camp Coffee Setup I've Found Under $60',
+    date: 'April 2025', read: '6 min read',
+    excerpt: 'You don't need a $200 espresso rig to have great coffee in the woods. This is my exact setup — tested on 20+ trips.',
+    body: `
+      <p>Bad camp coffee is one of life's small tragedies. I've been there — instant granules dissolving in lukewarm water at 6am, staring at a sunrise that deserved better.</p>
+      <p>Here's the thing: great camp coffee isn't complicated or expensive. After testing probably a dozen setups over the years, I've landed on a combo that costs under $60 total and makes genuinely excellent coffee.</p>
+      <h3>The Setup</h3>
+      <p><strong>Brewer: Aeropress Go (~$35)</strong> — The Aeropress is the gold standard for camp coffee for a reason. Lightweight, nearly indestructible, and makes a cup that beats most coffee shops. The "Go" version was designed for travel with a built-in mug that doubles as a carrying case.</p>
+      <p><strong>Grinder: Porlex Mini Hand Grinder (~$20)</strong> — Pre-ground coffee goes stale fast, especially in the outdoors. A hand grinder lets you bring whole beans and grind fresh. The Porlex Mini fits inside the Aeropress — it's almost suspicious how perfectly engineered that is.</p>
+      <div class="rating-box">
+        <strong>Total cost: ~$55 | My rating: ★★★★★</strong><br/>
+        Aeropress Go + Porlex Mini + your favorite beans = camp coffee that slaps.
+      </div>
+      <h3>Tips from the trail</h3>
+      <ul>
+        <li>Grind coarser than you think — altitude and camp stoves change your brew</li>
+        <li>Bring a small insulated mug — coffee cools fast outside</li>
+        <li>Medium roast travels best, dark roasts can taste flat when brewed at lower temps</li>
+      </ul>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Shop Aeropress Go →</a>
+    `
+  },
+  {
+    id: 'fitness-apps',
+    category: 'fitness',
+    tag: 'Fitness', tagClass: 'tag-fitness',
+    emoji: '💪', bg: 'bg-sage',
+    title: '5 Fitness Apps That Are Actually Worth Paying For',
+    date: 'April 2025', read: '7 min read',
+    excerpt: 'Most fitness apps are free for a reason. These five are the exceptions — I've been paying for them for over a year and won't stop.',
+    body: `
+      <p>I've downloaded and deleted more fitness apps than I care to admit. Most of them are fine — but fine doesn't justify $15/month. These five are different. I've been subscribing to each of them for at least a year, and they've all earned their spot.</p>
+      <h3>1. Whoop (~$30/mo)</h3>
+      <p>Whoop is less of an app and more of a full system. The wristband tracks your HRV, sleep quality, and recovery score — then tells you how hard to train that day. It sounds simple but it completely changed how I think about rest. Best for: serious athletes and anyone who overtains.</p>
+      <h3>2. Strava ($8/mo)</h3>
+      <p>The social layer for running and cycling. The free version is fine, but the paid version adds route planning, segment leaderboards, and detailed analytics. The community aspect alone keeps me motivated to get out the door.</p>
+      <h3>3. Fitbod ($13/mo)</h3>
+      <p>Builds your strength training workouts automatically based on what you've done, what equipment you have, and how recovered you are. It's like having a smart trainer in your pocket.</p>
+      <h3>4. Headspace ($13/mo)</h3>
+      <p>Yes, meditation is fitness. Headspace has been around forever for a reason — the guided meditations are genuinely good and the sleep content alone is worth it.</p>
+      <h3>5. MyFitnessPal Premium ($10/mo)</h3>
+      <p>Nutrition tracking is boring until it works. The premium version removes ads, adds macro tracking, and unlocks a food database that's actually comprehensive. If diet is a priority for you, this is a no-brainer.</p>
+      <div class="rating-box">
+        <strong>My top pick overall: Whoop</strong><br/>
+        The data it gives you is genuinely hard to find elsewhere and it changes how you train.
+      </div>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Try Whoop Free for 30 Days →</a>
+    `
+  },
+  {
+    id: 'notion-ai',
+    category: 'ai',
+    tag: 'AI Tools', tagClass: 'tag-ai',
+    emoji: '📝', bg: 'bg-gold',
+    title: 'Notion AI: Genuinely Useful or Just a Gimmick?',
+    date: 'March 2025', read: '5 min read',
+    excerpt: 'Notion added AI to everything. After 6 months of daily use, here\'s my real take.',
+    body: `
+      <p>When Notion announced their AI features, I was skeptical. It felt like a "because everyone else is doing it" move more than a real product decision. Six months later, I have a more nuanced view.</p>
+      <h3>What actually works</h3>
+      <p>The AI summary feature is legitimately great. I have long meeting notes and project docs — having a one-click summary saves real time. The "improve writing" button is also genuinely good at cleaning up rough drafts without making them sound robotic.</p>
+      <h3>What's overhyped</h3>
+      <p>The AI database autofill is more demo than useful. Generating entire pages from scratch produces mediocre content. You're better off using a dedicated writing AI and pasting into Notion.</p>
+      <div class="rating-box">
+        <strong>Rating: ★★★★☆ (4/5)</strong><br/>
+        Worth it if you're already a Notion power user. Don't switch to Notion just for the AI.
+      </div>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Try Notion AI Free →</a>
+    `
+  },
+  {
+    id: 'travel-backpack',
+    category: 'travel',
+    tag: 'Travel', tagClass: 'tag-travel',
+    emoji: '🎒', bg: 'bg-rust',
+    title: 'The Only Travel Backpack I Bring Anymore (After Testing 8)',
+    date: 'March 2025', read: '8 min read',
+    excerpt: 'I have a graveyard of "perfect" travel bags. This is the one that actually stuck — and why.',
+    body: `
+      <p>I travel carry-on only for almost every trip. That means my backpack is the most important gear decision I make. Over the past four years I've gone through eight different bags trying to find the right one.</p>
+      <h3>What I landed on</h3>
+      <p>The Osprey Farpoint 40 is the bag. It's not the flashiest choice — it doesn't have the cult following of some packs — but it checks every box: fits in all overhead bins, has a dedicated laptop sleeve, comfortable to carry all day, and the harness system is real (not the flimsy straps most "travel packs" have).</p>
+      <h3>Why the other bags failed</h3>
+      <p>Too heavy. Too wide. No clamshell opening. Bad hip belt. Hip belt too big. No internal organization. Too much internal organization. Every bag has a compromise — the Farpoint's are the ones I can live with.</p>
+      <div class="rating-box">
+        <strong>Osprey Farpoint 40 | ★★★★★</strong><br/>
+        ~$160 | Available in multiple sizes (55L for longer trips)
+      </div>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Shop Osprey Farpoint →</a>
+    `
+  },
+  {
+    id: 'home-espresso',
+    category: 'home',
+    tag: 'Home · Coffee', tagClass: 'tag-home',
+    emoji: '🏠', bg: 'bg-bark',
+    title: 'I Spent $400 on a Home Espresso Setup. Was It Worth It?',
+    date: 'Feb 2025', read: '10 min read',
+    excerpt: 'The math, the gear, and an honest answer after 8 months of home brewing.',
+    body: `
+      <p>I spend about $6.50 per day on espresso drinks from coffee shops. Over a year, that's roughly $2,400. So when I started eyeing home espresso machines, the math suddenly got interesting.</p>
+      <h3>My setup</h3>
+      <p><strong>Machine: Breville Bambino Plus (~$300)</strong> — Perfect entry-level semi-automatic. Auto steam wand means you don't need barista training to get great milk foam. Heats up in 3 seconds (seriously).</p>
+      <p><strong>Grinder: Baratza Encore (~$170)</strong> — The most recommended entry grinder for a reason. Consistent grind, easy to dial in, durable. Bought mine used for $90.</p>
+      <h3>Was it worth it?</h3>
+      <p>Yes — with caveats. If you're disciplined about using it, the payback period is under 6 months. The coffee quality is genuinely excellent. But it does take 2–3 weeks to dial in your grind and technique. The learning curve is real.</p>
+      <div class="rating-box">
+        <strong>Setup cost: ~$400 | Payback period: ~5 months</strong><br/>
+        Verdict: absolutely worth it if you drink espresso daily.
+      </div>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Shop Breville Bambino →</a>
+    `
+  },
+  {
+    id: 'health-supplements',
+    category: 'health',
+    tag: 'Health & Wellness', tagClass: 'tag-health',
+    emoji: '🌿', bg: 'bg-sage',
+    title: 'The Only 4 Supplements I Take (And Why I Dropped Everything Else)',
+    date: 'Feb 2025', read: '6 min read',
+    excerpt: 'After years of overspending on supplements, I went back to basics. Here\'s what actually has evidence behind it.',
+    body: `
+      <p>I used to take 12 different supplements. Twelve. My bathroom counter looked like a GNC. Then I spent a month actually reading the research and it was humbling.</p>
+      <h3>The four I kept</h3>
+      <p><strong>1. Vitamin D3 + K2</strong> — If you live anywhere with winter or spend most of your day indoors, you're probably deficient. The evidence for mood, immune function, and bone health is solid.</p>
+      <p><strong>2. Magnesium Glycinate</strong> — Most people are deficient. Better sleep, reduced anxiety, muscle recovery. Take it before bed. One of the highest ROI things you can do for under $20/month.</p>
+      <p><strong>3. Creatine Monohydrate</strong> — The most researched supplement in sports science. Improves strength, cognitive function, and recovery. Boring. Cheap. Works.</p>
+      <p><strong>4. Omega-3 (Fish Oil)</strong> — Cardiovascular health, brain function, inflammation. Get a high-quality brand with third-party testing.</p>
+      <div class="rating-box">
+        <strong>Total monthly cost: ~$40</strong><br/>
+        Everything else I was taking: expensive and unproven. These four: worth every penny.
+      </div>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Shop My Supplement Stack →</a>
+    `
+  },
+  {
+    id: 'fashion-capsule',
+    category: 'fashion',
+    tag: 'Fashion', tagClass: 'tag-fashion',
+    emoji: '👕', bg: 'bg-rust',
+    title: 'Building a Capsule Wardrobe That Actually Works (Not Pinterest Fantasy)',
+    date: 'Jan 2025', read: '7 min read',
+    excerpt: 'I went from a closet full of nothing to wear to 30 items I love. Here\'s what changed.',
+    body: `
+      <p>The capsule wardrobe concept sounds great on paper and usually falls apart in practice. Too many guides are full of items that look clean in photos but don't survive real life. Here's what actually worked for me.</p>
+      <h3>The core principle I missed</h3>
+      <p>A capsule wardrobe isn't about fewer clothes — it's about <em>more intentional</em> clothes. Every piece needs to work hard. That means it has to fit well (tailoring is underrated), hold up to washing, and go with at least three other items you own.</p>
+      <h3>My actual 30-piece list (simplified)</h3>
+      <ul>
+        <li>5 quality T-shirts (white, black, grey, navy, olive)</li>
+        <li>3 button-downs (white, chambray, flannel)</li>
+        <li>2 pairs of jeans (one dark, one lighter wash)</li>
+        <li>2 chino/trouser options</li>
+        <li>1 versatile blazer</li>
+        <li>Quality outerwear for each season</li>
+        <li>3 pairs of shoes that cover 90% of occasions</li>
+      </ul>
+      <h3>Brands worth the investment</h3>
+      <p>Uniqlo for basics (nothing beats the price-to-quality). Everlane for mid-tier. A.P.C. when you want to invest in one great piece. Taylor Stitch for durable outdoorsy stuff that looks good off trail too.</p>
+      <div class="rating-box">
+        <strong>Best starter piece: Uniqlo Supima Cotton Crew (~$25)</strong><br/>
+        It's a boring recommendation and I will die on this hill.
+      </div>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Shop Uniqlo Basics →</a>
+    `
+  },
+  {
+    id: 'tech-desk-setup',
+    category: 'tech',
+    tag: 'Tech & Software', tagClass: 'tag-tech',
+    emoji: '💻', bg: 'bg-ink',
+    title: 'My Exact Desk Setup for $800 (And What I'd Cut to Do It for $400)',
+    date: 'Jan 2025', read: '8 min read',
+    excerpt: 'After 3 years of desk setup iteration, here\'s what I actually use every day — no affiliate padding, no fluff.',
+    body: `
+      <p>Desk setup content is notoriously inflated by affiliate commissions. I'm going to tell you what I actually have and give you the honest cheaper alternatives where they exist.</p>
+      <h3>My current setup (~$800 total)</h3>
+      <p><strong>Monitor: LG 27" 4K (~$350)</strong> — The sweet spot of price and quality. 4K makes a real difference for reading and design work. The LG 27UK850-W specifically has a USB-C hub built in which cleans up cable management enormously.</p>
+      <p><strong>Keyboard: Keychron K2 (~$90)</strong> — Mechanical, compact, wireless. The brown switches are quiet enough for calls. One of the most recommended keyboards in the enthusiast community for good reason.</p>
+      <p><strong>Mouse: Logitech MX Master 3 (~$100)</strong> — Feels indulgent until you use it. The horizontal scroll wheel alone saves so much time in spreadsheets. Battery lasts forever.</p>
+      <p><strong>Desk: FlexiSpot E7 Standing Desk (~$360)</strong> — Standing desks changed my back health noticeably. This one has a solid motor, memory presets, and the frame is rock solid.</p>
+      <h3>How to do it for $400</h3>
+      <p>Get a 24" 1080p monitor (~$150), a Keychron K1 (~$70), a basic Logitech mouse (~$30), and a used IKEA Bekant desk (~$80). Everything else is diminishing returns until your income justifies it.</p>
+      <a class="modal-cta" href="#" target="_blank" rel="noopener">Full Setup Shopping List →</a>
+    `
+  }
+];
+
+// ===================== RENDER POSTS =====================
+function renderPosts(filter = 'all') {
+  const container = document.getElementById('posts-container');
+  const filtered = filter === 'all' ? posts : posts.filter(p => p.category === filter);
+  container.innerHTML = filtered.map(p => `
+    <a class="post-card" onclick="openPost('${p.id}')" href="javascript:void(0)">
+      <div class="post-thumb ${p.bg}">
+        <span class="post-thumb-emoji">${p.emoji}</span>
+      </div>
+      <div class="post-body">
+        <span class="post-tag ${p.tagClass}">${p.tag}</span>
+        <div class="post-title">${p.title}</div>
+        <p class="post-excerpt">${p.excerpt}</p>
+        <div class="post-meta"><span>${p.date}</span><span class="post-meta-dot">·</span><span>${p.read}</span></div>
+        <div class="read-more">Read →</div>
+      </div>
+    </a>
+  `).join('');
+}
+
+function filterPosts(cat, btn) {
+  document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPosts(cat);
+}
+
+// ===================== MODAL =====================
+function openPost(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('modal-inner').innerHTML = `
+    <div class="modal-tag ${post.tagClass}">${post.tag}</div>
+    <div class="modal-title">${post.title}</div>
+    <div class="modal-meta">${post.date} · ${post.read}</div>
+    <div class="modal-body">${post.body}</div>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// ===================== INIT =====================
+renderPosts();
+
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

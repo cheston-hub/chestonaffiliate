@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blog Post Generator — Cheston Nguyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf7f2; --ink: #1a1612; --ink-soft: #3d3530;
+    --bark: #7a5c44; --bark-light: #c4a882;
+    --rust: #c45c3a; --mist: #e8e2d9;
+    --sage: #7a9e7e; --gold: #d4a438;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream); color: var(--ink);
+    min-height: 100vh; font-size: 15px; line-height: 1.7;
+  }
+  header {
+    background: var(--ink); padding: 1.25rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; color: var(--cream); }
+  .logo span { color: var(--rust); }
+  .badge {
+    background: rgba(196,92,58,0.2); border: 1px solid var(--rust);
+    color: var(--rust-light, #e8a088); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.75rem; border-radius: 100px;
+    color: #e8a088;
+  }
+
+  .layout {
+    display: grid; grid-template-columns: 380px 1fr;
+    min-height: calc(100vh - 60px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: white; border-right: 1px solid var(--mist);
+    padding: 2rem; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .sidebar h2 {
+    font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  label { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.04em; }
+  input, select, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--ink);
+    background: var(--cream); border: 1.5px solid var(--mist);
+    border-radius: 10px; padding: 0.75rem 1rem;
+    outline: none; transition: border-color 0.2s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--rust); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .niche-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+  }
+  .niche-chip {
+    background: var(--cream); border: 1.5px solid var(--mist);
+    border-radius: 8px; padding: 0.5rem 0.75rem;
+    font-size: 0.8rem; font-weight: 500; cursor: pointer;
+    transition: all 0.15s; text-align: center;
+    color: var(--ink-soft);
+  }
+  .niche-chip:hover { border-color: var(--rust); color: var(--rust); }
+  .niche-chip.selected { background: var(--rust); border-color: var(--rust); color: white; }
+
+  .tone-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tone-chip {
+    background: var(--cream); border: 1.5px solid var(--mist);
+    border-radius: 100px; padding: 0.4rem 0.9rem;
+    font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; color: var(--ink-soft);
+  }
+  .tone-chip:hover { border-color: var(--bark); color: var(--bark); }
+  .tone-chip.selected { background: var(--ink); border-color: var(--ink); color: white; }
+
+  .btn-generate {
+    background: var(--rust); color: white;
+    border: none; border-radius: 12px;
+    padding: 1rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .btn-generate:hover:not(:disabled) { background: var(--ink); transform: translateY(-1px); }
+  .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .divider { border: none; border-top: 1px solid var(--mist); margin: 0; }
+
+  /* MAIN OUTPUT */
+  .main {
+    padding: 2.5rem; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 1.5rem;
+    background: var(--cream);
+  }
+  .output-header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .output-header h3 {
+    font-family: 'Fraunces', serif; font-size: 1.1rem;
+    color: var(--ink);
+  }
+  .output-actions { display: flex; gap: 0.75rem; }
+  .btn-copy, .btn-html {
+    background: white; border: 1.5px solid var(--mist);
+    border-radius: 8px; padding: 0.5rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; color: var(--ink-soft);
+  }
+  .btn-copy:hover { border-color: var(--sage); color: var(--sage); }
+  .btn-html:hover { border-color: var(--rust); color: var(--rust); }
+
+  .output-box {
+    background: white; border-radius: 16px;
+    border: 1.5px solid var(--mist);
+    padding: 2rem; min-height: 400px;
+    font-size: 0.95rem; line-height: 1.9;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    position: relative;
+  }
+  .output-box.loading::after {
+    content: '';
+    display: block; width: 32px; height: 32px;
+    border: 3px solid var(--mist);
+    border-top-color: var(--rust);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .rendered-post { }
+  .rendered-post h1 {
+    font-family: 'Fraunces', serif; font-size: 1.8rem;
+    font-weight: 700; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 0.5rem; line-height: 1.2;
+  }
+  .rendered-post .post-meta-bar {
+    font-size: 0.8rem; color: var(--bark-light);
+    margin-bottom: 1.5rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--mist);
+  }
+  .rendered-post h2, .rendered-post h3 {
+    font-family: 'Fraunces', serif; font-weight: 600;
+    color: var(--ink); margin: 1.5rem 0 0.6rem;
+  }
+  .rendered-post h2 { font-size: 1.3rem; }
+  .rendered-post h3 { font-size: 1.1rem; }
+  .rendered-post p { margin-bottom: 1rem; }
+  .rendered-post ul { margin: 0 0 1rem 1.5rem; }
+  .rendered-post ul li { margin-bottom: 0.35rem; }
+  .rendered-post .rating-box {
+    background: #fff5f0; border-left: 4px solid var(--rust);
+    border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; margin: 1.25rem 0;
+    font-size: 0.9rem;
+  }
+  .rendered-post .verdict-box {
+    background: #fff5f0; border-left: 4px solid var(--rust);
+    border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+  }
+  .rendered-post .verdict-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--rust); margin-bottom: 0.5rem;
+  }
+  .rendered-post .honest-downside {
+    background: #f5f5f5; border-radius: 10px;
+    padding: 1rem 1.25rem; margin: 1.25rem 0;
+  }
+  .rendered-post .post-faq {
+    border-top: 1.5px solid var(--mist); margin-top: 2rem; padding-top: 1.5rem;
+  }
+  .rendered-post .post-faq h2 {
+    font-size: 1.1rem; margin-bottom: 1rem;
+  }
+  .rendered-post .faq-item {
+    border-bottom: 1px solid var(--mist); padding: 0.9rem 0;
+  }
+  .rendered-post .faq-item h3 {
+    font-size: 0.95rem; color: var(--ink); margin: 0 0 0.4rem;
+  }
+  .rendered-post .faq-item p {
+    font-size: 0.875rem; color: var(--ink-soft); margin: 0;
+  }
+  .rendered-post .cta-btn {
+    display: inline-block; background: var(--rust); color: white;
+    padding: 0.75rem 1.75rem; border-radius: 100px;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    margin-top: 1rem;
+  }
+  .rendered-post strong { color: var(--ink); }
+
+  .placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 400px; gap: 1rem;
+    color: var(--bark-light); text-align: center;
+  }
+  .placeholder-icon { font-size: 3rem; opacity: 0.5; }
+  .placeholder p { font-size: 0.9rem; max-width: 300px; }
+
+  .html-output {
+    background: #1a1612; color: #c4a882;
+    border-radius: 12px; padding: 1.5rem;
+    font-family: monospace; font-size: 0.8rem;
+    line-height: 1.6; overflow-x: auto;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .tabs { display: flex; gap: 0.5rem; }
+  .tab {
+    background: white; border: 1.5px solid var(--mist);
+    border-radius: 8px; padding: 0.45rem 1rem;
+    font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; color: var(--ink-soft); transition: all 0.15s;
+  }
+  .tab.active { background: var(--ink); border-color: var(--ink); color: white; }
+
+  /* Progress */
+  .progress-bar {
+    height: 3px; background: var(--mist); border-radius: 2px;
+    overflow: hidden; display: none;
+  }
+  .progress-bar.active { display: block; }
+  .progress-fill {
+    height: 100%; background: var(--rust);
+    border-radius: 2px; width: 0%;
+    transition: width 0.3s;
+  }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--mist); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Cheston Nguyen<span>.</span> Content Studio</div>
+  <div class="badge">🤖 AI Powered</div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div>
+      <h2>Generate a Blog Post</h2>
+      <p style="font-size:0.85rem;color:var(--bark-light);margin-top:0.4rem">Fill in the details below — Claude writes a full, publish-ready affiliate post in your voice.</p>
+    </div>
+
+    <div class="form-group">
+      <label>PRODUCT OR TOOL NAME *</label>
+      <input type="text" id="product" placeholder="e.g. Nespresso Vertuo Pop, Notion AI, Arc'teryx Beta Jacket" />
+    </div>
+
+    <div class="form-group">
+      <label>NICHE / CATEGORY *</label>
+      <div class="niche-grid" id="niche-grid">
+        <div class="niche-chip" onclick="selectNiche(this, 'AI Tools & Productivity')">🤖 AI Tools</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Tech & Software')">💻 Tech</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Health & Wellness')">🌿 Health</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Fitness & Sports')">💪 Fitness</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Travel & Outdoors')">✈️ Travel</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Camping Gear')">🏕️ Camping</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Coffee')">☕ Coffee</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Fashion & Style')">👕 Fashion</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Home & Lifestyle')">🏠 Home</div>
+        <div class="niche-chip" onclick="selectNiche(this, 'Other')">📋 Other</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>PRICE POINT (optional)</label>
+      <input type="text" id="price" placeholder="e.g. $89, $15/mo, Budget under $50" />
+    </div>
+
+    <div class="form-group">
+      <label>ANY SPECIFIC DETAILS / PERSONAL EXPERIENCE</label>
+      <textarea id="details" placeholder="e.g. 'I've used this for 6 months', 'great for beginners', 'best feature is X', 'downside is Y'..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>POST TONE</label>
+      <div class="tone-row" id="tone-row">
+        <div class="tone-chip selected" onclick="selectTone(this)">Conversational</div>
+        <div class="tone-chip" onclick="selectTone(this)">In-Depth Review</div>
+        <div class="tone-chip" onclick="selectTone(this)">Listicle</div>
+        <div class="tone-chip" onclick="selectTone(this)">Comparison</div>
+        <div class="tone-chip" onclick="selectTone(this)">Beginner Guide</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>AFFILIATE LINK URL (placeholder ok)</label>
+      <input type="text" id="afflink" placeholder="https://youraffiliate.link/product or #placeholder" value="#affiliate-link" />
+    </div>
+
+    <hr class="divider" />
+
+    <button class="btn-generate" id="gen-btn" onclick="generatePost()">
+      <span>✨</span> Generate Blog Post
+    </button>
+
+    <div class="progress-bar" id="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <p style="font-size:0.75rem;color:var(--bark-light);text-align:center">Powered by Claude claude-sonnet-4-20250514 · Takes ~15 seconds</p>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="output-header">
+      <h3 id="output-label">Your Generated Post</h3>
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        <div class="tabs" id="tabs" style="display:none">
+          <div class="tab active" onclick="switchTab('preview', this)">Preview</div>
+          <div class="tab" onclick="switchTab('html', this)">HTML Code</div>
+        </div>
+        <div class="output-actions" id="output-actions" style="display:none">
+          <button class="btn-copy" onclick="copyContent()">Copy Text</button>
+          <button class="btn-html" onclick="copyHTML()">Copy HTML</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="output-area">
+      <div class="placeholder">
+        <div class="placeholder-icon">✍️</div>
+        <p>Fill in the form on the left and hit <strong>Generate</strong> to create a full blog post ready to drop into your site.</p>
+      </div>
+    </div>
+
+    <div id="html-area" style="display:none">
+      <div class="html-output" id="html-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedNiche = '';
+let selectedTone = 'Conversational';
+let generatedText = '';
+let generatedHTML = '';
+let currentTab = 'preview';
+
+function selectNiche(el, niche) {
+  document.querySelectorAll('.niche-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedNiche = niche;
+}
+
+function selectTone(el) {
+  document.querySelectorAll('.tone-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTone = el.textContent.trim();
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentTab = tab;
+  if (tab === 'preview') {
+    document.getElementById('output-area').style.display = 'block';
+    document.getElementById('html-area').style.display = 'none';
+  } else {
+    document.getElementById('output-area').style.display = 'none';
+    document.getElementById('html-area').style.display = 'block';
+    document.getElementById('html-content').textContent = generatedHTML;
+  }
+}
+
+async function generatePost() {
+  const product = document.getElementById('product').value.trim();
+  const price = document.getElementById('price').value.trim();
+  const details = document.getElementById('details').value.trim();
+  const afflink = document.getElementById('afflink').value.trim() || '#affiliate-link';
+
+  if (!product) { alert('Please enter a product or tool name.'); return; }
+  if (!selectedNiche) { alert('Please select a niche.'); return; }
+
+  const btn = document.getElementById('gen-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>⏳</span> Writing your post...';
+
+  const progressBar = document.getElementById('progress-bar');
+  const progressFill = document.getElementById('progress-fill');
+  progressBar.classList.add('active');
+
+  let progress = 0;
+  const tick = setInterval(() => {
+    progress = Math.min(progress + Math.random() * 8, 88);
+    progressFill.style.width = progress + '%';
+  }, 400);
+
+  document.getElementById('output-area').innerHTML = `
+    <div class="output-box loading" style="min-height:400px;display:flex;align-items:center;justify-content:center;">
+      <span style="color:var(--bark-light);font-size:0.9rem">Claude is writing your post...</span>
+    </div>`;
+  document.getElementById('tabs').style.display = 'none';
+  document.getElementById('output-actions').style.display = 'none';
+
+  const systemPrompt = `You are the content writer for Cheston Nguyen's personal affiliate blog at chestonnguyen.com.
+
+CHESTON'S VOICE:
+- Philosophical and warm — he says something true before he says something useful
+- First-person, direct, no filler. Every sentence earns its place.
+- Always includes a genuine honest downside. No exceptions.
+- Occasionally polarizing — he has real opinions and holds them with warmth
+- The founding philosophy: "Start before you're ready." Products are often metaphors for bigger things.
+- He is a tastemaker, not a gear nerd. The experience matters more than the spec sheet.
+- Tone underneath everything: earned optimism, attention to small things, life is about love
+
+VOICE EXAMPLES (match this register exactly):
+- "Eventually is where good ideas go to become regrets."
+- "The machine that's actually on your counter teaches you things the perfect machine in your head never could."
+- "Quality and luxury are different things. Both matter. Don't confuse them."
+
+AI/GEO SEO REQUIREMENTS (mandatory for every post):
+The post must be optimized for both traditional search AND AI engine citation (GEO).
+
+Structure every post with these elements in this order:
+1. <h1> — phrased as a natural-language query a person would search. Not just a product name.
+2. <div class="post-meta-bar"> — niche tag + read time
+3. <div class="verdict-box"> — a 2-3 sentence TL;DR verdict with star rating, within the FIRST THIRD of the post. AI engines extract this for quick answers.
+4. Body sections with <h2> and <h3> subheadings — each subheading should stand alone as a searchable question or statement
+5. Honest downside section — always labeled clearly
+6. <a class="cta-btn"> — ONE affiliate CTA, after main content
+7. <section class="post-faq"> — FAQ section with 4-5 questions. THIS IS REQUIRED.
+
+FAQ RULES (critical):
+- Questions must sound like a real person asking after reading the post — NOT keyword phrases
+- Each answer: 2-4 sentences, direct, with one genuine insight
+- Write the FAQ in Cheston's voice — same warmth, honesty, and willingness to say something surprising
+- Bad FAQ: "What is the best affordable espresso machine for home use under $500?"
+- Good FAQ: "What's the learning curve actually like?" / "Is this worth it if I'm only a casual coffee drinker?"
+
+HTML STRUCTURE (pure HTML, no markdown, no wrapper tags):
+<h1>[Natural language title]</h1>
+<div class="post-meta-bar">[Niche] · [X] min read</div>
+<div class="verdict-box">
+  <div class="verdict-label">Quick Verdict</div>
+  <p>[2-3 sentence summary with star rating using ★ and ☆]</p>
+</div>
+[Body content with h2/h3, p, ul/li]
+<div class="honest-downside">
+  <h3>The honest downside</h3>
+  <p>[Genuine criticism]</p>
+</div>
+<a class="cta-btn" href="AFFILIATE_LINK" target="_blank" rel="noopener noreferrer">[CTA text] →</a>
+<section class="post-faq">
+  <h2>Questions people actually ask</h2>
+  <div class="faq-item"><h3>[Natural question]</h3><p>[Direct honest answer in Cheston's voice]</p></div>
+  [3-4 more faq-items]
+</section>
+
+Target length: 700-1000 words (not counting FAQ).
+Return ONLY the HTML. No preamble, no explanation, no backticks.`;
+
+  const userPrompt = `Write a ${selectedTone.toLowerCase()} post for: ${product}
+Niche: ${selectedNiche}
+${price ? `Price: ${price}` : ''}
+${details ? `Personal context: ${details}` : ''}
+Affiliate link: ${afflink}
+
+Remember Cheston's philosophy: start before you're ready. Products are often metaphors. Say something true before you say something useful. Include the FAQ section — questions a real reader would ask, answered in Cheston's voice.`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2500,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+
+    const data = await response.json();
+    clearInterval(tick);
+    progressFill.style.width = '100%';
+    setTimeout(() => { progressBar.classList.remove('active'); progressFill.style.width = '0%'; }, 600);
+
+    const rawHTML = data.content?.[0]?.text || '';
+    generatedHTML = rawHTML.replace(/```html|```/g, '').trim();
+
+    // Render preview
+    document.getElementById('output-area').innerHTML = `<div class="output-box rendered-post">${generatedHTML}</div>`;
+    document.getElementById('html-content').textContent = generatedHTML;
+    document.getElementById('tabs').style.display = 'flex';
+    document.getElementById('output-actions').style.display = 'flex';
+
+    // Extract plain text for copy
+    const tmp = document.createElement('div');
+    tmp.innerHTML = generatedHTML;
+    generatedText = tmp.innerText;
+
+    document.getElementById('output-label').textContent = '✅ Post Ready';
+
+  } catch (err) {
+    clearInterval(tick);
+    progressBar.classList.remove('active');
+    document.getElementById('output-area').innerHTML = `
+      <div class="output-box" style="color:var(--rust);display:flex;align-items:center;justify-content:center;min-height:200px;">
+        ⚠️ Error generating post. Check your connection and try again.<br/>
+        <small>${err.message}</small>
+      </div>`;
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<span>✨</span> Generate Blog Post';
+}
+
+function copyContent() {
+  navigator.clipboard.writeText(generatedText).then(() => {
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy Text', 2000);
+  });
+}
+
+function copyHTML() {
+  navigator.clipboard.writeText(generatedHTML).then(() => {
+    const btn = document.querySelector('.btn-html');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy HTML', 2000);
+  });
+}
+</script>
+</body>
+</html>
